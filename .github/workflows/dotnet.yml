@@ -1,0 +1,17 @@
+name: .NET
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore tests/NameSorter.Tests/NameSorter.Tests.csproj
+      - run: dotnet build tests/NameSorter.Tests/NameSorter.Tests.csproj --no-restore --configuration Release
+      - run: dotnet test tests/NameSorter.Tests/NameSorter.Tests.csproj --no-build --configuration Release
