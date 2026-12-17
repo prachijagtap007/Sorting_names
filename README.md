@@ -1,4 +1,4 @@
-# Dye & Durham Name Sorter
+# Name Sorter
 
 A .NET 8 name sorter that orders names by surname, then by each given name. It accepts one to three given names, ignores blank lines, and compares name parts case-insensitively using ordinal comparison.
 
